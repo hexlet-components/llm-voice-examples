@@ -25,6 +25,7 @@ setup: .venv .env
 	cp .env.example .env
 
 ollama: setup
+	@ollama list >/dev/null 2>&1 || { echo "Сервер Ollama не отвечает. Запустите ollama serve в отдельном терминале и повторите make ollama." >&2; exit 1; }
 	ollama pull $(OLLAMA_MODEL)
 	$(PY) -m src.tools.set_env LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_MODEL=$(OLLAMA_MODEL)
 
