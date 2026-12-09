@@ -12,22 +12,22 @@
 
 ```bash
 cd example
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-python -m src.smoke
+make setup   # окружение .venv, зависимости и .env
+make smoke   # проверка на файлах fixtures/
+make help    # все команды
 ```
+
+Команды `make` вызывают Python из _.venv_, поэтому окружение активировать не нужно. Без `make`, например в Windows, те же шаги делаются командами из README примера.
 
 ## Поговорить с ассистентом
 
-Живой режим слушает микрофон и отвечает голосом в колонки. Ему нужен запущенный сервер модели, адрес и имя модели которого записаны в _.env_ в переменных `LLM_BASE_URL` и `LLM_MODEL`. На Linux микрофону нужна системная библиотека PortAudio, её ставит команда `sudo apt install libportaudio2`. На macOS и Windows библиотека приходит вместе с пакетом `sounddevice`.
+Живой режим слушает микрофон и отвечает голосом в колонки. Ему нужен запущенный сервер модели, адрес и имя модели которого записаны в _.env_ в переменных `LLM_BASE_URL` и `LLM_MODEL`. С Ollama это делает `make ollama`, она скачивает модель и записывает её адрес в _.env_. На Linux микрофону нужна системная библиотека PortAudio, её ставит команда `sudo apt install libportaudio2`. На macOS и Windows библиотека приходит вместе с пакетом `sounddevice`.
 
 ```bash
 cd example
-ollama pull qwen3:4b-instruct
-# в .env: LLM_BASE_URL=http://127.0.0.1:11434/v1 и LLM_MODEL=qwen3:4b-instruct
-python -m src.apps.assistant --mic
+make setup
+make ollama   # другая модель: make ollama OLLAMA_MODEL=qwen3:1.7b
+make mic
 ```
 
-После строки «говорите...» скажите фразу и замолчите. Через 700 мс тишины ассистент распознаёт её, печатает распознанный текст и ответ, озвучивает ответ и выводит таблицу фаз хода. Пока ассистент говорит, он микрофон не слушает. Выход по Ctrl+C.
+После строки «говорите...» скажите фразу и замолчите. Через 700 мс тишины ассистент распознаёт её, печатает распознанный текст и ответ, озвучивает ответ и выводит таблицу фаз хода. Пока ассистент говорит, он микрофон не слушает. Выход по Ctrl+C. Ход по записанной фразе без микрофона запускает `make turn FILE=fixtures/phrase_2.wav`.

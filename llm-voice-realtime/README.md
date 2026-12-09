@@ -12,9 +12,9 @@ Moshi в `example/` запускается через MLX на Apple Silicon. Б
 
 ```bash
 cd example
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-MOSHI_FAKE=1 python -m src.smoke
+make setup   # окружение .venv, зависимости и .env
+make smoke   # с MOSHI_FAKE=1 в .env проверка идёт без весов Moshi
+make help    # все команды
 ```
+
+Команды `make` вызывают Python из _.venv_, поэтому окружение активировать не нужно. Без `make`, например в Windows, те же шаги делаются командами из README примера.
