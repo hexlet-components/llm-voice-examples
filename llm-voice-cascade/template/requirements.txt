@@ -6,5 +6,5 @@ ruaccent>=1.6.0
 misaki>=0.9
 soundfile>=0.14.0
 sounddevice>=0.5
-openai>=1.60
+openai>=3.62.2
 numpy>=1.26
