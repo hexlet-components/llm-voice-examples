@@ -8,23 +8,39 @@ node = "26"
 "npm:@commitlint/config-conventional" = "latest"
 pkl = "latest"
 rumdl = "latest"
+ruff = "latest"
 typos = "latest"
+uv = "latest"
 
 # Задачи проекта живут здесь, Makefile только проксирует make <задача> в mise run.
-# Первая настройка (AGENTS.md) ставит зависимости стека в setup перед hk install
-# и заполняет test.
 [tasks.setup]
-description = "Поставить зависимости и git-хуки"
+description = "Поставить git-хуки"
 run = ["hk install"]
 
-[tasks.test]
-description = "Тесты стека"
-run = 'echo "test не настроен, см. AGENTS.md" >&2; exit 1'
-
 [tasks.check]
-description = "Все проверки, тот же набор, что гоняет CI"
+description = "Линт, ссылки и workflow, тот же набор, что гоняет CI"
 run = "hk check --all"
 
 [tasks.fix]
 description = "Применить автоисправления"
 run = "hk fix --all"
+
+[tasks."test:cascade"]
+description = "smoke примера курса о каскаде без сервера модели"
+run = "scripts/smoke.sh llm-voice-cascade/example"
+
+[tasks."test:realtime"]
+description = "smoke примера курса о realtime на FakeMoshi без сервера модели"
+run = "scripts/smoke.sh llm-voice-realtime/example"
+
+[tasks."test:templates"]
+description = "в заготовках остались TODO, решение в них не попало"
+run = "scripts/check-templates.sh"
+
+[tasks.test]
+description = "Все проверки кода"
+run = [
+  "mise run test:templates",
+  "mise run test:cascade",
+  "mise run test:realtime",
+]

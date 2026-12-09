@@ -17,3 +17,21 @@ updates:
       github-actions-major:
         patterns: ["*"]
         update-types: ["major"]
+  - package-ecosystem: "pip"
+    cooldown:
+      default-days: 7
+    directories:
+      - "/llm-voice-cascade/example"
+      - "/llm-voice-cascade/template"
+      - "/llm-voice-realtime/example"
+      - "/llm-voice-realtime/template"
+    schedule:
+      interval: "monthly"
+      time: "03:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 2
+    labels: ["dependencies", "automated"]
+    groups:
+      pip-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

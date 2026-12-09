@@ -1,28 +1,30 @@
 <div align="center">
 
-<a href="https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=component-template">
+<a href="https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=llm-voice-examples">
     <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_white_rus.svg">
         <img src="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_primary_rus.svg" alt="Хекслет" height="64">
     </picture>
 </a>
 
-# component-template
+# Материалы к курсам о голосовых ассистентах на LLM
 
-[![CI](https://github.com/hexlet-components/component-template/actions/workflows/main.yml/badge.svg)](https://github.com/hexlet-components/component-template/actions/workflows/main.yml)
-[![Check](https://github.com/hexlet-components/component-template/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/component-template/actions/workflows/check.yml)
+[![Check](https://github.com/hexlet-components/llm-voice-examples/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/llm-voice-examples/actions/workflows/check.yml)
 
 </div>
 
-Компонент создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=component-template), образовательного проекта.
+Компонент создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=llm-voice-examples), образовательного проекта.
 
-> Шаблон репозиториев hexlet-components. Новый репозиторий создаётся командой ниже, а после клона его настраивает раздел «Первая настройка» в [AGENTS.md](AGENTS.md). Настройка заменяет `component-template` в этом файле именем репозитория, заполняет разделы и удаляет эту цитату.
->
-> ```sh
-> gh repo create hexlet-components/<имя> --public --template hexlet-components/component-template --description "<что это и для какого курса>"
-> ```
+Здесь лежат заготовки, примеры и домашнее задание к двум курсам модуля «Голосовой контур» профессии «LLM-разработчик». Студент клонирует репозиторий по ссылке из урока, снимает замеры на примере своего курса и делает практику в заготовке. Уроки ссылаются на конкретные каталоги и файлы, поэтому переименование или перенос каталога ломает ссылки в уроках. Такая правка идёт вместе с правкой самих уроков.
 
-Что это и для какого курса, проекта или программы Хекслета. Одним-двумя абзацами: кто пользуется компонентом (студент в уроке, проверка практики, стенд проекта) и что сломается у них, если его поменять.
+| Каталог | Курс |
+| --- | --- |
+| [`llm-voice-cascade`](llm-voice-cascade/) | Голосовой контур из блоков. Распознавание, LLM и синтез |
+| [`llm-voice-realtime`](llm-voice-realtime/) | Realtime и speech-to-speech модели |
+
+В `template/` лежит заготовка практики с `TODO`. В `example/` лежит готовый код, на котором уроки снимают замеры, и скрипты к отдельным урокам. В `homework/` лежит домашнее задание с проверкой артефактов. README курса говорит, какой каталог нужен к какой работе.
+
+Проекты ставятся так, как их ставит студент, через Python 3.12, `venv` и `requirements.txt`. Для запуска нужен ещё локальный сервер модели с OpenAI-совместимым API, например LM Studio, Ollama или llama.cpp. Веса распознавания и синтеза качаются с Hugging Face при первом запуске.
 
 ## Запуск
 
@@ -31,8 +33,8 @@ mise run setup
 mise run test
 ```
 
-`make <задача>` вызывает ту же задачу mise.
+`make <задача>` вызывает ту же задачу mise. `mise run test` проверяет, что в заготовках остались `TODO`, и прогоняет smoke обоих примеров без сервера модели. Каждая проверка запускается и отдельно, например `mise run test:cascade`, полный список печатает `mise tasks`.
 
 ## Проверки
 
-`mise run check` гоняет тот же набор, что CI: разметку, опечатки, ссылки, workflows и проверки стека.
+`mise run check` гоняет тот же набор, что CI: ruff, разметку, ссылки, workflows и секреты. CI дополнительно запускает каждую задачу `test:*` отдельным заданием.

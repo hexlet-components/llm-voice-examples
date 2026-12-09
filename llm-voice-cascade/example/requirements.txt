@@ -1,0 +1,19 @@
+faster-whisper>=1.1
+silero-vad>=5.1
+torch>=2.6
+kokoro-onnx>=0.6
+ruaccent>=1.5.8
+misaki>=0.9
+soundfile>=0.13
+sounddevice>=0.5
+openai>=1.60
+numpy>=1.26
+num2words>=0.5.14
+piper-tts>=1.9
+# Необязательно, только для ASR_ENGINE=gigaam: тянет torch и torchaudio
+# (сам torch уже стоит ради silero-vad) и закрепляет onnxruntime 1.23.
+# Версия gigaam на PyPI (0.1.0) старая и требует torch<=2.5.1, поэтому пакет
+# ставится из репозитория. Раскомментируйте строку или выполните
+#   git clone https://github.com/salute-developers/GigaAM && pip install -e "./GigaAM[torch]"
+# Веса модели (~460 МБ) качаются при первой загрузке.
+# gigaam[torch] @ git+https://github.com/salute-developers/GigaAM

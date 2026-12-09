@@ -1,0 +1,46 @@
+{
+  "phrases": [
+    {
+      "id": "phrase_1",
+      "text": "Какой у меня баланс на карте?",
+      "kind": "read",
+      "expected_terms": [
+        "баланс"
+      ],
+      "speech_end_ms": 2624.0
+    },
+    {
+      "id": "phrase_2",
+      "text": "Какой сейчас курс доллара?",
+      "kind": "read",
+      "expected_terms": [
+        "курс",
+        "доллар"
+      ],
+      "speech_end_ms": 2528.0
+    },
+    {
+      "id": "phrase_3",
+      "text": "Переведите тысячу двести рублей Маше на карту.",
+      "kind": "write",
+      "expected_terms": [
+        "перевед",
+        "тысяч",
+        "двест",
+        "маш"
+      ],
+      "speech_end_ms": 3744.0
+    },
+    {
+      "id": "phrase_4",
+      "text": "Как пополнить счёт с другой карты?",
+      "kind": "help",
+      "expected_terms": [
+        "пополн",
+        "счёт",
+        "карт"
+      ],
+      "speech_end_ms": 2912.0
+    }
+  ]
+}

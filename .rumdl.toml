@@ -2,3 +2,8 @@
 [global]
 disable = ["MD013", "MD033", "MD041"]
 exclude = ["CHANGELOG.md", "node_modules", "vendor"]
+
+# Подряд идущие заметки авторов вебинаров это отдельные цитаты, а не одна
+# цитата с пустой строкой внутри.
+[MD028]
+enabled = false

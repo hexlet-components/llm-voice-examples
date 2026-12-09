@@ -1,0 +1,6 @@
+.venv/
+out/
+__pycache__/
+.env
+calls.jsonl
+.DS_Store

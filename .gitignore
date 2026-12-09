@@ -1,2 +1,9 @@
-
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.env
 .lycheecache
+.rumdl_cache/
+models/
