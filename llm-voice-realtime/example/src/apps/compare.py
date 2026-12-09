@@ -9,7 +9,7 @@
       --out s2s-compare.json
 
   # замер каскада снят без отдельного прогрева: первый прогон холодный
-  python -m src.apps.compare --cascade ../cascade/budget.json --cascade-warmup 1
+  python -m src.apps.compare --cascade ../../llm-voice-cascade/example/budget.json --cascade-warmup 1
 
 Автомат проверяет только то, что проверяется без ушей: термины
 (числа, имена) в текстах обеих сторон и долю кириллицы в текстовом

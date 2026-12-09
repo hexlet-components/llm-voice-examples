@@ -13,7 +13,7 @@ def warm_runs(path: Path) -> list[dict[str, float]]:
 
 
 def show_inputs() -> None:
-    runs = warm_runs(Path("../cascade/budget.json"))
+    runs = warm_runs(Path("../../llm-voice-cascade/example/budget.json"))
     first_audio = sorted(run["first_audio"] for run in runs)
     floor = sorted(run["vad_tail"] + run["asr"] for run in runs)
     low, high = NATIVE_FIRST_AUDIO_MS
