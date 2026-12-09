@@ -9,6 +9,7 @@
 
 # Материалы к курсам о голосовых ассистентах на LLM
 
+[![Test](https://github.com/hexlet-components/llm-voice-examples/actions/workflows/test.yml/badge.svg)](https://github.com/hexlet-components/llm-voice-examples/actions/workflows/test.yml)
 [![Check](https://github.com/hexlet-components/llm-voice-examples/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/llm-voice-examples/actions/workflows/check.yml)
 
 </div>
