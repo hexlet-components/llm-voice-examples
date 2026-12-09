@@ -79,8 +79,13 @@ def main() -> None:
 
     results = []
     for variant in args.variant:
+        # Имя модели в Ollama само содержит двоеточие (qwen3:4b-instruct),
+        # поэтому адрес отделяется по /v1:, а не по последнему двоеточию.
         label, rest = variant.split(":", 1)
-        base_url, model = rest.rsplit(":", 1)
+        base_url, sep, model = rest.partition("/v1:")
+        if not sep:
+            parser.error(f"--variant {variant}: адрес сервера должен кончаться на /v1")
+        base_url += "/v1"
         print(f"{label}: {model} @ {base_url} ...", flush=True)
         results.append(bench_variant(label, base_url, model, args.tokens, args.runs))
 
