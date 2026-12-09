@@ -187,7 +187,7 @@ fixtures/                       # три фразы WAV 16 кГц + manifest.jso
 | `TTS_ENGINE` | `kokoro` (kokoro-ru) или `piper` | `kokoro` |
 | `PIPER_VOICE` | путь к голосу Piper `.onnx`, рядом лежит `.onnx.json` | `models/ru_RU-denis-medium.onnx` |
 
-Голос Piper качается командой `python -m piper_tts.download_voices ru_RU-denis-medium`
+Голос Piper качается командой `python -m piper_tts.download_voices ru_RU-denis-medium --download-dir models`
 (~63 МБ). Опечатка в значении `ASR_ENGINE` или `TTS_ENGINE` останавливает сборку
 с ошибкой, а не тихо собирает контур на реализации по умолчанию. В `budget.json`
 поля `stack.asr` и `stack.tts` подписываются классом собранного блока

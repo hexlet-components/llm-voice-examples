@@ -4,6 +4,7 @@ OLLAMA_MODEL ?= qwen3:4b-instruct
 FILE ?= fixtures/phrase_1.wav
 RUNS ?= 5
 OUT ?= budget.json
+OVERLAP ?= 1
 
 .PHONY: help setup ollama smoke turn mic measure
 
@@ -13,7 +14,7 @@ help:
 	@echo "make smoke    - проверить пример на файлах fixtures/"
 	@echo "make turn     - один ход по файлу, FILE=fixtures/phrase_2.wav"
 	@echo "make mic      - живой ход с микрофона, выход по Ctrl+C"
-	@echo "make measure  - бюджет фаз, RUNS=5 OUT=budget.json"
+	@echo "make measure  - бюджет фаз, RUNS=5 OUT=budget.json, OVERLAP=0 для наивного контура"
 
 setup: .venv .env
 
@@ -30,13 +31,13 @@ ollama: setup
 	$(PY) -m src.tools.set_env LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_MODEL=$(OLLAMA_MODEL)
 
 smoke: setup
-	$(PY) -m src.smoke
+	@$(PY) -m src.smoke
 
 turn: setup
-	$(PY) -m src.apps.assistant --file $(FILE)
+	@$(PY) -m src.apps.assistant --file $(FILE)
 
 mic: setup
-	$(PY) -m src.apps.assistant --mic
+	@$(PY) -m src.apps.assistant --mic
 
 measure: setup
-	$(PY) -m src.apps.measure --runs $(RUNS) --out $(OUT)
+	@$(PY) -m src.apps.measure --runs $(RUNS) --out $(OUT) $(if $(filter 0,$(OVERLAP)),--no-overlap)
