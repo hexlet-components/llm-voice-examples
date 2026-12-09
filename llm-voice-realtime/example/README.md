@@ -12,6 +12,26 @@
 пауза в микрофоне). Русский язык и в распознавании, и в озвучке заявлен
 у Qwen3-Omni, но ей нужно намного больше памяти.
 
+## Стенд «каскад против Moshi»
+
+Уроки курса снимают замеры на стенде сравнения, а `qwen_demo.py` из разделов ниже это отдельное демо. Стенд запускается командами `make`, их список печатает `make help`. Без `make`, например в Windows, те же шаги выполняются так.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env               # без Apple Silicon поставьте MOSHI_FAKE=1
+
+python -m src.smoke                               # make smoke
+python -m src.tools.annotate_fixtures             # make annotate
+python -m src.apps.measure --runs 5               # make measure
+python -m src.apps.measure_moshi --runs 5         # make measure-moshi
+python -m src.apps.compare --cascade ../../llm-voice-cascade/example/budget.json --cascade-warmup 1   # make compare
+python -m src.apps.assistant --mic                # make mic
+```
+
+Живая Moshi работает через `moshi-mlx` и ставится только на macOS с Apple Silicon. На другом железе стенд проверяется на `FakeMoshi` с `MOSHI_FAKE=1` в _.env_.
+
 ## Запуск
 
 ### 1. Окружение

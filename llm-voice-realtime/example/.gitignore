@@ -4,3 +4,5 @@ __pycache__/
 .env
 calls.jsonl
 .DS_Store
+s2s-*.json
+warmup.json

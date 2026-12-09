@@ -16,11 +16,13 @@ help:
 	@echo "make mic      - живой ход с микрофона, выход по Ctrl+C"
 	@echo "make measure  - бюджет фаз, RUNS=5 OUT=budget.json, OVERLAP=0 для наивного контура"
 
-setup: .venv .env
+setup: $(PY) .env
 
-.venv:
-	python3.12 -m venv .venv
-	$(PY) -m pip install -r requirements.txt
+# Цель это сам интерпретатор: после неудачной установки .venv удаляется,
+# и повторный make setup ставит окружение заново.
+$(PY):
+	@python3.12 -m venv .venv || { rm -rf .venv; echo "Не удалось создать .venv. На Ubuntu и Debian нужен пакет python3.12-venv: sudo apt install python3.12-venv" >&2; exit 1; }
+	$(PY) -m pip install -r requirements.txt || { rm -rf .venv; exit 1; }
 
 .env:
 	cp .env.example .env
