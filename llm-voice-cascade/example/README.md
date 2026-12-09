@@ -63,6 +63,11 @@ python -m src.apps.assistant --file fixtures/phrase_1.wav --no-overlap
 python -m src.apps.assistant --mic
 ```
 
+Живому режиму нужен сервер модели из `.env`, без `LLM_BASE_URL` он
+сразу выходит. На Linux микрофону нужна системная библиотека PortAudio,
+её ставит `sudo apt install libportaudio2`. На macOS и Windows она
+приходит вместе с `sounddevice`.
+
 Тот же конвейер; воспроизведение — после сборки ответа (упрощение
 живого режима: overlap синтеза с генерацией уже внутри). Этот режим
 smoke не проверяет — он проверяется руками, у smoke нет микрофона.

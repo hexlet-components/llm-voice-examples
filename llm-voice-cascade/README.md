@@ -18,3 +18,16 @@ pip install -r requirements.txt
 cp .env.example .env
 python -m src.smoke
 ```
+
+## Поговорить с ассистентом
+
+Живой режим слушает микрофон и отвечает голосом в колонки. Ему нужен запущенный сервер модели, адрес и имя модели которого записаны в _.env_ в переменных `LLM_BASE_URL` и `LLM_MODEL`. На Linux микрофону нужна системная библиотека PortAudio, её ставит команда `sudo apt install libportaudio2`. На macOS и Windows библиотека приходит вместе с пакетом `sounddevice`.
+
+```bash
+cd example
+ollama pull qwen3:4b-instruct
+# в .env: LLM_BASE_URL=http://127.0.0.1:11434/v1 и LLM_MODEL=qwen3:4b-instruct
+python -m src.apps.assistant --mic
+```
+
+После строки «говорите...» скажите фразу и замолчите. Через 700 мс тишины ассистент распознаёт её, печатает распознанный текст и ответ, озвучивает ответ и выводит таблицу фаз хода. Пока ассистент говорит, он микрофон не слушает. Выход по Ctrl+C.
