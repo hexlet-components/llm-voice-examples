@@ -1,0 +1,267 @@
+{
+  "schema": "voice-budget/1",
+  "generated": "2026-12-09T15:42:00",
+  "stack": {
+    "asr": "Transcriber base (int8)",
+    "llm": "qwen3:4b-instruct",
+    "tts": "Synth, голос sveta @ 24000 Гц",
+    "overlap": true,
+    "runs_per_phrase": 5
+  },
+  "phrases": [
+    {
+      "id": "phrase_1",
+      "expected": "Привет. Сколько занимает доставка в Казань?",
+      "asr_text": "Привет! Сколько занимает доставка в казань?"
+    },
+    {
+      "id": "phrase_2",
+      "expected": "Переведите тысячу двести рублей Маше на карту.",
+      "asr_text": "Переведите 1200 рублей машина карту."
+    },
+    {
+      "id": "phrase_3",
+      "expected": "Покажи список документов по проекту Орион.",
+      "asr_text": "Покажи список документов по проекту Orion."
+    }
+  ],
+  "runs": [
+    {
+      "phrase_id": "phrase_1",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 537.8,
+        "llm_ttft": 132.2,
+        "llm_first_sentence": 331.6,
+        "tts_first_chunk": 816.0,
+        "first_audio": 2385.4,
+        "llm_full": 348.3,
+        "tts_full": 815.9
+      }
+    },
+    {
+      "phrase_id": "phrase_1",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 422.1,
+        "llm_ttft": 14.8,
+        "llm_first_sentence": 138.9,
+        "tts_first_chunk": 603.0,
+        "first_audio": 1864.0,
+        "llm_full": 148.3,
+        "tts_full": 602.9
+      }
+    },
+    {
+      "phrase_id": "phrase_1",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 417.1,
+        "llm_ttft": 15.8,
+        "llm_first_sentence": 150.7,
+        "tts_first_chunk": 719.3,
+        "first_audio": 1987.1,
+        "llm_full": 159.8,
+        "tts_full": 719.2
+      }
+    },
+    {
+      "phrase_id": "phrase_1",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 412.4,
+        "llm_ttft": 15.1,
+        "llm_first_sentence": 148.6,
+        "tts_first_chunk": 999.2,
+        "first_audio": 2260.2,
+        "llm_full": 157.7,
+        "tts_full": 999.0
+      }
+    },
+    {
+      "phrase_id": "phrase_1",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 410.0,
+        "llm_ttft": 15.0,
+        "llm_first_sentence": 140.3,
+        "tts_first_chunk": 605.7,
+        "first_audio": 1856.0,
+        "llm_full": 151.3,
+        "tts_full": 605.6
+      }
+    },
+    {
+      "phrase_id": "phrase_2",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 398.5,
+        "llm_ttft": 25.9,
+        "llm_first_sentence": 152.7,
+        "tts_first_chunk": 619.3,
+        "first_audio": 1870.5,
+        "llm_full": 162.6,
+        "tts_full": 619.1
+      }
+    },
+    {
+      "phrase_id": "phrase_2",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 406.6,
+        "llm_ttft": 15.3,
+        "llm_first_sentence": 132.0,
+        "tts_first_chunk": 621.6,
+        "first_audio": 1860.2,
+        "llm_full": 141.0,
+        "tts_full": 621.4
+      }
+    },
+    {
+      "phrase_id": "phrase_2",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 421.2,
+        "llm_ttft": 14.4,
+        "llm_first_sentence": 129.9,
+        "tts_first_chunk": 831.7,
+        "first_audio": 2082.8,
+        "llm_full": 139.4,
+        "tts_full": 831.5
+      }
+    },
+    {
+      "phrase_id": "phrase_2",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 422.0,
+        "llm_ttft": 17.5,
+        "llm_first_sentence": 167.7,
+        "tts_first_chunk": 683.6,
+        "first_audio": 1973.3,
+        "llm_full": 183.1,
+        "tts_full": 683.5
+      }
+    },
+    {
+      "phrase_id": "phrase_2",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 410.9,
+        "llm_ttft": 15.4,
+        "llm_first_sentence": 78.0,
+        "tts_first_chunk": 419.0,
+        "first_audio": 1607.9,
+        "llm_full": 88.5,
+        "tts_full": 418.8
+      }
+    },
+    {
+      "phrase_id": "phrase_3",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 428.7,
+        "llm_ttft": 22.6,
+        "llm_first_sentence": 127.1,
+        "tts_first_chunk": 790.1,
+        "first_audio": 2045.9,
+        "llm_full": 140.3,
+        "tts_full": 789.9
+      }
+    },
+    {
+      "phrase_id": "phrase_3",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 407.3,
+        "llm_ttft": 15.3,
+        "llm_first_sentence": 104.0,
+        "tts_first_chunk": 749.5,
+        "first_audio": 1960.8,
+        "llm_full": 115.5,
+        "tts_full": 749.4
+      }
+    },
+    {
+      "phrase_id": "phrase_3",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 447.3,
+        "llm_ttft": 15.7,
+        "llm_first_sentence": 117.4,
+        "tts_first_chunk": 698.9,
+        "first_audio": 1963.6,
+        "llm_full": 126.9,
+        "tts_full": 698.7
+      }
+    },
+    {
+      "phrase_id": "phrase_3",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 467.5,
+        "llm_ttft": 18.9,
+        "llm_first_sentence": 125.8,
+        "tts_first_chunk": 697.7,
+        "first_audio": 1991.0,
+        "llm_full": 135.6,
+        "tts_full": 697.6
+      }
+    },
+    {
+      "phrase_id": "phrase_3",
+      "phases": {
+        "vad_tail": 700.0,
+        "asr": 403.3,
+        "llm_ttft": 15.4,
+        "llm_first_sentence": 103.9,
+        "tts_first_chunk": 719.9,
+        "first_audio": 1927.1,
+        "llm_full": 114.1,
+        "tts_full": 719.8
+      }
+    }
+  ],
+  "summary": {
+    "vad_tail": {
+      "mean": 700.0,
+      "p50": 700.0,
+      "p95": 700.0
+    },
+    "asr": {
+      "mean": 427.5,
+      "p50": 417.1,
+      "p95": 488.6
+    },
+    "llm_ttft": {
+      "mean": 24.6,
+      "p50": 15.4,
+      "p95": 57.8
+    },
+    "llm_first_sentence": {
+      "mean": 143.2,
+      "p50": 132.0,
+      "p95": 216.9
+    },
+    "tts_first_chunk": {
+      "mean": 705.0,
+      "p50": 698.9,
+      "p95": 881.9
+    },
+    "first_audio": {
+      "mean": 1975.7,
+      "p50": 1963.6,
+      "p95": 2297.8
+    },
+    "llm_full": {
+      "mean": 154.2,
+      "p50": 141.0,
+      "p95": 232.7
+    },
+    "tts_full": {
+      "mean": 704.8,
+      "p50": 698.7,
+      "p95": 881.7
+    }
+  }
+}
