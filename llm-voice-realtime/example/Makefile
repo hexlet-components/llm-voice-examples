@@ -25,7 +25,7 @@ setup: $(PY) .env
 # Цель это сам интерпретатор: после неудачной установки .venv удаляется,
 # и повторный make setup ставит окружение заново.
 $(PY):
-	@command -v uv >/dev/null || { echo "Нужен uv, установка описана на https://docs.astral.sh/uv/getting-started/installation/" >&2; exit 1; }
+	@command -v uv >/dev/null || { echo "Нужен uv, установка описана на https://github.com/Hexlet/ru-instructions/blob/main/uv.md" >&2; exit 1; }
 	uv sync --locked || { rm -rf .venv; exit 1; }
 
 .env:

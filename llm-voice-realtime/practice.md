@@ -27,7 +27,7 @@ OpenAI-совместимый сервер модели, kokoro-ru — каск�
 
 | Компонент | Зачем | Примечание |
 |---|---|---|
-| [uv](https://docs.astral.sh/uv/getting-started/installation/) | всё practice | `uv sync` ставит Python 3.12 и зависимости |
+| [uv](https://github.com/Hexlet/ru-instructions/blob/main/uv.md) | всё practice | `uv sync` ставит Python 3.12 и зависимости |
 | Сервер модели | середина каскада | LM Studio / Ollama / llama-server / mlx-lm |
 | Весa Moshi (q4) | native-стенд | ~4,5 ГБ, качаются при первом запуске |
 | Наушники или колонки | живая проверка | шаг 3 |
