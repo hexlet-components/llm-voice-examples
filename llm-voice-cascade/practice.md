@@ -37,8 +37,8 @@ faster-whisper (int8) · silero-vad · kokoro-ru (русский файнтюн,
 cp -R шаблон мой-контур && cd мой-контур
 git init && git add -A && git commit -m "каркас голосового контура"
 
-python3.12 -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 cp .env.example .env       # адрес сервера и имя модели — из таблицы выше
 python -m src.smoke
 ```

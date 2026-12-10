@@ -11,7 +11,7 @@ WARMUP ?= 1
 .PHONY: help setup ollama smoke mic annotate measure measure-moshi compare
 
 help:
-	@echo "make setup          - окружение .venv, зависимости и .env из .env.example"
+	@echo "make setup          - окружение .venv через uv sync и .env из .env.example"
 	@echo "make ollama         - скачать модель в Ollama и записать её адрес в .env"
 	@echo "make smoke          - проверить стенд, MOSHI_FAKE=1 в .env для проверки без весов"
 	@echo "make mic            - живой ход каскада с микрофона, выход по Ctrl+C"
@@ -25,8 +25,8 @@ setup: $(PY) .env
 # Цель это сам интерпретатор: после неудачной установки .venv удаляется,
 # и повторный make setup ставит окружение заново.
 $(PY):
-	@python3.12 -m venv .venv || { rm -rf .venv; echo "Не удалось создать .venv. На Ubuntu и Debian нужен пакет python3.12-venv: sudo apt install python3.12-venv" >&2; exit 1; }
-	$(PY) -m pip install -r requirements.txt || { rm -rf .venv; exit 1; }
+	@command -v uv >/dev/null || { echo "Нужен uv, установка описана на https://github.com/Hexlet/ru-instructions/blob/main/uv.md" >&2; exit 1; }
+	uv sync --locked || { rm -rf .venv; exit 1; }
 
 .env:
 	cp .env.example .env

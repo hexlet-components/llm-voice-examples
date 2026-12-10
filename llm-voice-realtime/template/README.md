@@ -35,8 +35,8 @@ FakeMoshi (`MOSHI_FAKE=1`), свод пишется с пустыми полям
 ## Запуск
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 
 python -m src.smoke                                   # проверки стенда
 python -m src.apps.measure --runs 3                   # каскад → s2s-baseline.json

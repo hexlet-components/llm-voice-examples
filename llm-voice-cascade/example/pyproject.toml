@@ -1,0 +1,27 @@
+[project]
+name = "llm-voice-cascade-example"
+version = "0.1.0"
+description = "Голосовой контур из блоков с замером задержки, пример курса о каскаде"
+# 3.12, потому что у onnxruntime (зависимость kokoro-onnx) нет колёс под новые версии,
+# а колёса PyTorch для Windows с AMD собраны под cp312.
+requires-python = "==3.12.*"
+dependencies = [
+  "faster-whisper>=1.1",
+  "silero-vad>=5.1",
+  "torch>=2.15.0",
+  "kokoro-onnx>=0.6",
+  "ruaccent>=1.6.0",
+  "misaki>=0.9",
+  "soundfile>=0.14.0",
+  "sounddevice>=0.5",
+  "openai>=1.60",
+  "numpy>=1.26",
+  "num2words>=0.5.14",
+  "piper-tts>=1.9",
+]
+
+[dependency-groups]
+# Только для ASR_ENGINE=gigaam, ставится командой uv sync --group gigaam.
+# Версия gigaam на PyPI (0.1.0) старая и требует torch<=2.5.1, поэтому пакет
+# берётся из репозитория. Веса модели (~460 МБ) качаются при первой загрузке.
+gigaam = ["gigaam[torch] @ git+https://github.com/salute-developers/GigaAM"]

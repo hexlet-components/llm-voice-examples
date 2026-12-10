@@ -1,0 +1,19 @@
+[project]
+name = "llm-voice-cascade-template"
+version = "0.1.0"
+description = "Каркас голосового контура для практики курса о каскаде"
+# 3.12, потому что у onnxruntime (зависимость kokoro-onnx) нет колёс под новые версии,
+# а колёса PyTorch для Windows с AMD собраны под cp312.
+requires-python = "==3.12.*"
+dependencies = [
+  "faster-whisper>=1.1",
+  "silero-vad>=5.1",
+  "torch>=2.6",
+  "kokoro-onnx>=0.6",
+  "ruaccent>=1.6.0",
+  "misaki>=0.9",
+  "soundfile>=0.14.0",
+  "sounddevice>=0.5",
+  "openai>=1.60",
+  "numpy>=1.26",
+]
