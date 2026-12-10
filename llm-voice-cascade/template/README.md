@@ -4,8 +4,8 @@
 
 ```bash
 cp -R шаблон мой-контур && cd мой-контур
-python3.12 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 cp .env.example .env
 python -m src.smoke    # каркас красный на четырёх TODO — это ожидаемо
 ```
@@ -33,8 +33,8 @@ measure.py) работают из коробки.
 ## Запуск
 
 ```bash
-python3.12 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 cp .env.example .env        # впишите адрес своего сервера модели
 
 python -m src.smoke         # каркас зелёный (~ — часть без сервера модели)

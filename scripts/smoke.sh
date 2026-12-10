@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# smoke примера курса в чистом окружении, как его ставит студент: Python 3.12
-# и requirements.txt. torch берётся сборкой под CPU, CUDA в CI не нужна.
+# smoke примера курса в чистом окружении с версиями из uv.lock. Студент ставит
+# пример командой uv sync, а здесь torch берётся сборкой под CPU той же версии,
+# потому что CUDA в CI не нужна, а uv sync выбора сборки torch не умеет.
 # Сервера модели в CI нет, поэтому проверка «LLM: сервер отвечает» не считается.
 set -uo pipefail
 cd "$1"
-uv venv -q --allow-existing --python 3.12 .venv
-uv pip install -q --python .venv --torch-backend cpu -r requirements.txt || exit 1
+uv lock --check || exit 1
+uv venv -q --allow-existing .venv
+uv export -q --frozen --no-hashes --no-emit-project -o .venv/locked.txt || exit 1
+uv pip install -q --python .venv --torch-backend cpu -r .venv/locked.txt || exit 1
 [ -f .env ] || cp .env.example .env
 out=$(MOSHI_FAKE=1 HF_HUB_DISABLE_PROGRESS_BARS=1 .venv/bin/python -m src.smoke 2>&1)
 printf '%s\n' "$out"

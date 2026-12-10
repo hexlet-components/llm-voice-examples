@@ -37,8 +37,8 @@
 ## Запуск
 
 ```bash
-python3.12 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 cp .env.example .env        # впишите адрес своего сервера модели
 
 python -m src.smoke         # каркас зелёный (~ — часть без сервера модели)
@@ -183,7 +183,7 @@ fixtures/                       # три фразы WAV 16 кГц + manifest.jso
 
 | Переменная | Значения | По умолчанию |
 |---|---|---|
-| `ASR_ENGINE` | `whisper` (faster-whisper) или `gigaam` (GigaAM-v4, ставится отдельно, см. `requirements.txt`) | `whisper` |
+| `ASR_ENGINE` | `whisper` (faster-whisper) или `gigaam` (GigaAM-v4, ставится командой `uv sync --group gigaam`) | `whisper` |
 | `TTS_ENGINE` | `kokoro` (kokoro-ru) или `piper` | `kokoro` |
 | `PIPER_VOICE` | путь к голосу Piper `.onnx`, рядом лежит `.onnx.json` | `models/ru_RU-denis-medium.onnx` |
 

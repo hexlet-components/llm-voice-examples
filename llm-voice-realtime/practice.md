@@ -27,7 +27,7 @@ OpenAI-совместимый сервер модели, kokoro-ru — каск�
 
 | Компонент | Зачем | Примечание |
 |---|---|---|
-| Python 3.12 + venv | всё practice | `pip install -r requirements.txt` |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | всё practice | `uv sync` ставит Python 3.12 и зависимости |
 | Сервер модели | середина каскада | LM Studio / Ollama / llama-server / mlx-lm |
 | Весa Moshi (q4) | native-стенд | ~4,5 ГБ, качаются при первом запуске |
 | Наушники или колонки | живая проверка | шаг 3 |
@@ -37,8 +37,8 @@ OpenAI-совместимый сервер модели, kokoro-ru — каск�
 
 ```bash
 cp -R шаблон мой-контур && cd мой-контур
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 python -m src.smoke        # 5 ✓, 2 ~, 7 ✗ — красный ровно на TODO
 ```
 

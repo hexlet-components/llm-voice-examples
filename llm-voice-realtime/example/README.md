@@ -17,9 +17,8 @@
 Уроки курса снимают замеры на стенде сравнения, а `qwen_demo.py` из разделов ниже это отдельное демо. Стенд запускается командами `make`, их список печатает `make help`. Без `make`, например в Windows, те же шаги выполняются так.
 
 ```bash
-python3.12 -m venv .venv
+uv sync
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
 cp .env.example .env               # без Apple Silicon поставьте MOSHI_FAKE=1
 
 python -m src.smoke                               # make smoke
@@ -36,21 +35,24 @@ python -m src.apps.assistant --mic                # make mic
 
 ### 1. Окружение
 
-Python 3.12 + venv. PyTorch на Windows + AMD Radeon ставится колёсами
+Окружение с Python 3.12 ставит `uv sync`. PyTorch на Windows + AMD Radeon ставится поверх него колёсами
 AMD — версия из PyPI без ROCm GPU не увидит:
 <https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/windows/install-pytorch.html>
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv/Scripts/activate
-pip install --no-cache-dir https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_core-7.2.1-py3-none-win_amd64.whl https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_devel-7.2.1-py3-none-win_amd64.whl https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_libraries_custom-7.2.1-py3-none-win_amd64.whl https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm-7.2.1.tar.gz
-pip install --no-cache-dir "https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torch-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl" "https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torchaudio-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl" "https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torchvision-0.24.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl"
-pip install -r requirements.txt
+uv sync
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+uv pip install --no-cache https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_core-7.2.1-py3-none-win_amd64.whl https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_devel-7.2.1-py3-none-win_amd64.whl https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_libraries_custom-7.2.1-py3-none-win_amd64.whl https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm-7.2.1.tar.gz
+uv pip install --no-cache "https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torch-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl" "https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torchaudio-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl" "https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torchvision-0.24.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl"
 ```
+
+После этого скрипты запускаются из активированного окружения командой `python`.
+`uv sync` и `uv run` вернут в окружение torch из _uv.lock_ без ROCm.
 
 Проверка GPU: `python -c "import torch; print(torch.cuda.is_available(),
 torch.cuda.get_device_name(0))"` → `True Radeon RX 7900 XTX`.
 
-На машине с NVIDIA достаточно `pip install -r requirements.txt` —
+На машине с NVIDIA достаточно `uv sync` —
 CUDA-сборка torch придёт из PyPI сама.
 
 ### 2. Веса

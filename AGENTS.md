@@ -12,7 +12,7 @@
 
 ## Python
 
-Проекты ставятся через Python 3.12, `venv` и `requirements.txt`, как написано в README и в уроках. Python 3.15 из образа `images/python` кита здесь не подходит, потому что у onnxruntime, от которого зависит kokoro-onnx, нет колёс под 3.15. README примера realtime ставит PyTorch для Windows с AMD колёсами под cp312.
+Каждый проект ставится командой `uv sync` из своего каталога, как написано в README и в уроках. Версию Python 3.12 задаёт _.python-version_ проекта. Python 3.15 из образа `images/python` кита здесь не подходит, потому что у onnxruntime, от которого зависит kokoro-onnx, нет колёс под 3.15. README примера realtime ставит PyTorch для Windows с AMD колёсами под cp312.
 
 ## Проверки
 
