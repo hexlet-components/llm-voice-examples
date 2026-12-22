@@ -34,8 +34,9 @@ def confirm(phrase: str, answers: Iterator[str | None], journal: list[Record]) -
     for attempt in range(MAX_ASKS):
         prefix = "Не поняла ответ. " if attempt > 0 else ""
         journal.append({"step": "ask", "text": prefix + phrase})
-        # None означает, что за время ожидания детектор речи не услышал ответа
-        answer = next(answers)
+        # None означает, что за время ожидания детектор речи не услышал ответа.
+        # Закончившийся поток ответов тоже даёт None
+        answer = next(answers, None)
         if answer is None:
             return cancel(journal, "expired", "нет ответа в срок")
         verdict = classify_answer(answer)

@@ -19,6 +19,8 @@ class PiperSynth:
     def synth(self, text: str) -> np.ndarray:
         """Текст предложения → int16 PCM @ 24 кГц."""
         chunks = list(self.piper.synthesize(text))
+        if not chunks:  # пустая строка или одни знаки препинания
+            return np.zeros(0, dtype=np.int16)
         pcm = np.concatenate(
             [np.frombuffer(c.audio_int16_bytes, dtype=np.int16) for c in chunks]
         )
