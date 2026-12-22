@@ -144,10 +144,6 @@ def turn_from_utterance(  # noqa: C901
         futures = [executor.submit(synth_task, 1, sentences_llm[0])]
 
     sentences = sentences_llm
-    # отметка llm_done для веток без живой LLM (эхо, сбой сервера); после
-    # успешной LLM-ветки имя уже занято — setdefault внутри mark сохранит
-    # первую метку
-    run.mark("llm_done", now())
     run.text_out = " ".join(sentences)
 
     # result() дожидается своего синтеза: здесь ход синхронизируется со

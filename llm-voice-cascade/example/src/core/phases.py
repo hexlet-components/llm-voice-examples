@@ -33,8 +33,7 @@ class PhaseRun:
     answer_ms: float = 0.0                     # длительность ответа в мс
 
     def mark(self, name: str, t_rel_ms: float) -> None:
-        # setdefault: при повторе имени остаётся первая метка (llm_done
-        # отмечается в двух ветках — перезаписи нет)
+        # setdefault: при повторе имени остаётся первая метка
         self.events.setdefault(name, round(t_rel_ms, 1))
 
     # --- фазы, собранные из событий ---
@@ -42,10 +41,15 @@ class PhaseRun:
         e = self.events
         asr_done = e.get("asr_done", 0)
 
-        def span(start_key: str, end_key: str) -> float:
+        def span(start_key: str, end_key: str) -> float | None:
             if start_key not in e or end_key not in e:
-                return 0.0   # фаза не случилась (нет сервера/ответа) — не минус
+                return None  # фазы не было (нет сервера или ответа)
             return round(e[end_key] - e[start_key], 1)
+
+        # без звука ответа нет ни первого звука, ни работы синтезатора
+        audio = e.get("sentence_1_audio")
+        first_audio = None if audio is None else round(self.vad_tail_ms + audio, 1)
+        tts_full = None if audio is None else round(self.synth_work_ms, 1)
 
         return {
             "vad_tail": round(self.vad_tail_ms, 1),
@@ -54,9 +58,9 @@ class PhaseRun:
             "llm_first_sentence": span("asr_done", "sentence_1"),
             "tts_first_chunk": span("sentence_1", "sentence_1_audio"),
             # главная метрика UX: конец речи пользователя → первый звук ответа
-            "first_audio": round(self.vad_tail_ms + e.get("sentence_1_audio", 0), 1),
+            "first_audio": first_audio,
             "llm_full": span("asr_done", "llm_done"),
-            "tts_full": round(self.synth_work_ms, 1),
+            "tts_full": tts_full,
         }
 
     def table(self) -> str:
@@ -72,8 +76,11 @@ class PhaseRun:
             ("tts_full", "синтез: чистая работа синтезатора"),
         ]
         w = max(len(r[0]) for r in rows)
-        lines = [f"  {name:<{w}}  {ph.get(name, 0):>8.1f} мс   {comment}"
-                 for name, comment in rows]
+        lines = []
+        for name, comment in rows:
+            ms = ph[name]
+            value = f"{'нет':>8}   " if ms is None else f"{ms:>8.1f} мс"
+            lines.append(f"  {name:<{w}}  {value}   {comment}")
         lines.append(f"  {'ответ':<{w}}  {self.answer_ms:>8.1f} мс   "
                      f"{self.n_sentences} предлож., распознано: «{self.text_in}»")
         return "\n".join(lines)

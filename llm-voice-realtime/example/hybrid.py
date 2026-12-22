@@ -3,8 +3,9 @@ import re
 from collections.abc import Iterator
 
 Record = dict[str, str | int]
-# событие текстовой проекции хода: источник ("user" или "model") и текст
-Event = tuple[str, str]
+# событие текстовой проекции хода: источник ("user" или "model"), начало речи
+# в миллисекундах от начала первого вопроса о подтверждении и текст
+Event = tuple[str, int, str]
 
 YES_WORDS: set[str] = {"да", "подтверждаю", "верно", "согласен", "согласна"}
 NO_WORDS: set[str] = {"нет", "не", "отмена", "отмени", "стоп"}
@@ -51,15 +52,20 @@ def speak(text: str) -> str:
     return text
 
 
+def phrase_ms(text: str) -> int:
+    # заглушка проигрывателя: сколько миллисекунд звучит фраза
+    return len(text) * 60
+
+
 def say(text: str, journal: list[Record]) -> None:
     journal.append({"step": "say", "text": speak(text)})
 
 
-def user_answer(events: Iterator[Event]) -> str | None:
+def user_answer(events: Iterator[Event]) -> tuple[int, str] | None:
     # ответ на подтверждение берётся только из расшифровки речи пользователя
-    for source, text in events:
+    for source, start_ms, text in events:
         if source == "user":
-            return text
+            return start_ms, text
     return None
 
 
@@ -69,14 +75,22 @@ def cancel(journal: list[Record], state: str, reason: str) -> bool:
 
 
 def confirm(phrase: str, events: Iterator[Event], journal: list[Record]) -> bool:
+    end_ms = 0  # когда кончил звучать последний вопрос
     for attempt in range(MAX_ASKS):
         prefix = "Не поняла ответ. " if attempt > 0 else ""
-        journal.append({"step": "ask", "text": speak(prefix + phrase)})
+        asked = speak(prefix + phrase)
+        end_ms += phrase_ms(asked)
+        journal.append({"step": "ask", "text": asked, "end_ms": end_ms})
         answer = user_answer(events)
         if answer is None:
             return cancel(journal, "expired", "нет ответа в срок")
-        verdict = classify_answer(answer)
-        journal.append({"step": "answer", "text": answer, "verdict": verdict})
+        start_ms, text = answer
+        verdict = classify_answer(text)
+        if verdict == "yes" and start_ms < end_ms:
+            verdict = "early"  # согласие началось раньше, чем кончился вопрос
+        journal.append(
+            {"step": "answer", "text": text, "start_ms": start_ms, "verdict": verdict}
+        )
         if verdict == "yes":
             return True
         if verdict == "no":
@@ -107,8 +121,9 @@ def main() -> None:
     transfer = "Переведите 1200 рублей Маше на карту."
     turns: list[tuple[str, list[Event]]] = [
         ("Какой у меня баланс на карте?", []),
-        (transfer, [("model", "Угу."), ("user", "Да.")]),
-        (transfer, [("model", "Да.")]),
+        (transfer, [("model", 4100, "Угу."), ("user", 4400, "Да.")]),
+        (transfer, [("model", 4100, "Да.")]),
+        (transfer, [("user", 1800, "Да.")]),
     ]
     for heard, events in turns:
         for record in hybrid_turn(heard, iter(events)):
