@@ -21,6 +21,7 @@ def stream_answer(text: str) -> Iterator[str]:
         ],
         stream=True,
         max_tokens=200,
+        reasoning_effort="none",  # малая Qwen3 отвечает без рассуждения
     )
     for chunk in stream:
         if chunk.choices and chunk.choices[0].delta.content:

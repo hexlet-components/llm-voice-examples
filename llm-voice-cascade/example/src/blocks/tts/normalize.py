@@ -2,7 +2,7 @@
 
 Синтезатор разворачивает цифры сам, но знаки «₽» и «%» молча выпадают,
 а падежа в строке нет. Нормализатор стоит между моделью и синтезом
-и переписывает суммы, проценты, даты и номера карт словами.
+и переписывает суммы, проценты, даты, время и номера карт словами.
 Правила идут от частного к общему: общее правило для чисел, сработав
 первым, съело бы цифры суммы, даты и карты.
 """
@@ -30,6 +30,11 @@ MONTHS: list[str] = [
     "ноября",
     "декабря",
 ]
+
+# Год входит в шаблон даты, иначе его заберёт общее правило. После названия
+# месяца год узнаём по слову «года», чтобы не принять за него сумму
+DATE = r"\b(\d{1,2})\.(0[1-9]|1[0-2])(?:\.(\d{4})(?: года)?)?\b"
+NAMED_DATE = rf"\b(\d{{1,2}}) ({'|'.join(MONTHS)})(?: (\d{{4}}) года)?\b"
 
 # Глаголы, после которых сумма стоит в винительном падеже
 ACCUSATIVE_AFTER: set[str] = {"перевожу", "переведу", "перевести", "оплатить"}
@@ -69,10 +74,31 @@ def read_card(match: re.Match[str]) -> str:
     return f"с окончанием {digits}"
 
 
+def date_words(day: str, month: str, year: str | None) -> str:
+    ordinal = num2words(int(day), lang="ru", to="ordinal", case="genitive", gender="n")
+    if year is None:
+        return f"{ordinal} {month}"
+    year_ordinal = num2words(int(year), lang="ru", to="ordinal", case="genitive")
+    return f"{ordinal} {month} {year_ordinal} года"
+
+
 def read_date(match: re.Match[str]) -> str:
-    day, month = int(match.group(1)), int(match.group(2))
-    ordinal = num2words(day, lang="ru", to="ordinal", case="genitive", gender="n")
-    return f"{ordinal} {MONTHS[month - 1]}"
+    day, month, year = match.groups()
+    return date_words(day, MONTHS[int(month) - 1], year)
+
+
+def read_named_date(match: re.Match[str]) -> str:
+    day, month, year = match.groups()
+    return date_words(day, month, year)
+
+
+def read_time(match: re.Match[str]) -> str:
+    hours, minutes = int(match.group(1)), int(match.group(2))
+    if minutes == 0:
+        return f"{number_words(hours)} {plural(hours, 'час', 'часа', 'часов')}"
+    # Без «ноль» время 9:05 прозвучит как «девять пять»
+    zero = "ноль " if minutes < 10 else ""
+    return f"{number_words(hours)} {zero}{number_words(minutes)}"
 
 
 def read_amount(match: re.Match[str]) -> str:
@@ -83,7 +109,9 @@ def read_amount(match: re.Match[str]) -> str:
 
 def normalize(text: str) -> str:
     text = re.sub(r"\b\d{4}(?: ?\d{4}){3}\b", read_card, text)
-    text = re.sub(r"\b(\d{1,2})\.(0[1-9]|1[0-2])\b", read_date, text)
+    text = re.sub(DATE, read_date, text)
+    text = re.sub(NAMED_DATE, read_named_date, text)
+    text = re.sub(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", read_time, text)
     text = re.sub(r"(\d{1,3}(?: \d{3})+|\d+) ?([₽%])", read_amount, text)
     text = re.sub(r"\d+", lambda m: number_words(int(m.group(0))), text)
     return text

@@ -1,7 +1,7 @@
 import re
 
-SMALL_MODEL = "qwen3-1.7b"
-LARGE_MODEL = "qwen3-4b"
+SMALL_MODEL = "qwen3:1.7b-q8_0"
+LARGE_MODEL = "qwen3:4b-instruct"
 
 # Шаблонные реплики домена, приведённые к одному виду
 TEMPLATE_PHRASES: set[str] = {
@@ -44,4 +44,4 @@ if __name__ == "__main__":
         "Покажи список документов по проекту Orion.",
     ]
     for phrase in phrases:
-        print(f"{choose_model(phrase):<11} {choose_model_by_word(phrase):<11} {phrase}")
+        print(f"{choose_model(phrase):<17} {choose_model_by_word(phrase):<17} {phrase}")

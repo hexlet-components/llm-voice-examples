@@ -11,7 +11,7 @@ class GigaAMTranscriber:
         import gigaam
 
         self.size = model_name  # measure.py пишет размер и квант в budget.json
-        self.compute_type = "cpu"
+        self.compute_type = "float32"
         self.model = gigaam.load_model(model_name, device="cpu")
 
     def transcribe(self, audio: np.ndarray) -> str:

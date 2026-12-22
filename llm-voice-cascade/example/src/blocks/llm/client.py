@@ -20,7 +20,8 @@ class LlmStreamer:
     """Клиент любого OpenAI-совместимого сервера: LM Studio, vLLM, LiteLLM."""
 
     def __init__(self, base_url: str, model: str, api_key: str = "not-needed",
-                 system_prompt: str = VOICE_SYSTEM_PROMPT, max_tokens: int = 400):
+                 system_prompt: str = VOICE_SYSTEM_PROMPT, max_tokens: int = 400,
+                 reasoning_effort: str | None = None):
         try:  # openai 1.x/2.x живёт на httpx, 3.x — на httpx2
             import httpx
         except ModuleNotFoundError:
@@ -36,6 +37,9 @@ class LlmStreamer:
         self.model = model
         self.system_prompt = system_prompt
         self.max_tokens = max_tokens
+        # Модели с рассуждением (Qwen3-1.7B) нужно значение "none". По умолчанию
+        # параметр не уходит на сервер, его знают не все серверы.
+        self.options = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
 
     def stream_deltas(self, user_text: str) -> Iterator[str]:
         """Generator строк-токенов от сервера модели."""
@@ -48,6 +52,7 @@ class LlmStreamer:
             stream=True,
             max_tokens=self.max_tokens,
             temperature=0.3,
+            **self.options,
         )
         n_deltas = 0
         for chunk in stream:
