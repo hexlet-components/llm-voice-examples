@@ -1,13 +1,14 @@
 """Нормализация текста для синтеза: правила домена поверх num2words.
 
-Синтезатор разворачивает цифры сам, но знаки «₽» и «%» молча выпадают,
-а падежа в строке нет. Нормализатор стоит между моделью и синтезом
+Синтезатор разворачивает цифры сам, но знак «₽» молча выпадает,
+«%» всегда звучит как «процент», а падежа в строке нет. Нормализатор стоит между моделью и синтезом
 и переписывает суммы, проценты, даты, время и номера карт словами.
 Правила идут от частного к общему: общее правило для чисел, сработав
 первым, съело бы цифры суммы, даты и карты.
 """
 
 import re
+from decimal import Decimal
 
 from num2words import num2words
 
@@ -107,8 +108,18 @@ def read_amount(match: re.Match[str]) -> str:
     return f"{number_words(n, case_before(match))} {unit}"
 
 
+def read_fraction_percent(match: re.Match[str]) -> str:
+    whole, fraction = match.groups()
+    # Decimal хранит дробь так, как она записана, и не округляет её, как float
+    words = num2words(Decimal(f"{whole}.{fraction}"), lang="ru")
+    # При дроби единица стоит в родительном единственного: «десятых процента»
+    return f"{words} {UNITS['%'][1]}"
+
+
 def normalize(text: str) -> str:
     text = re.sub(r"\b\d{4}(?: ?\d{4}){3}\b", read_card, text)
+    # До даты, иначе «3.05%» прочитается как третье мая
+    text = re.sub(r"(\d+)[,.](\d+) ?%", read_fraction_percent, text)
     text = re.sub(DATE, read_date, text)
     text = re.sub(NAMED_DATE, read_named_date, text)
     text = re.sub(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", read_time, text)

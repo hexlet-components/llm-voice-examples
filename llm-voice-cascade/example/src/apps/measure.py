@@ -88,19 +88,32 @@ def measure(fixtures_dir: Path, runs: int, overlap: bool) -> dict:
         "summary": {},
     }
 
+    # холостой ход до прогонов: первый запрос к только что запущенному серверу
+    # платит за загрузку модели и пустые кэши, в runs этот ход не попадает
+    print("прогрев: один холостой ход, в замер не входит...")
+    first_id = manifest["phrases"][0]["id"]
+    audio = read_wav(fixtures_dir / f"{first_id}.wav")
+    run_turn(vad, asr, llm, tts, first_id, audio, overlap=overlap)
+
     all_runs: list[dict] = []
     for phrase in manifest["phrases"]:
         audio = read_wav(fixtures_dir / f"{phrase['id']}.wav")
         print(f"{phrase['id']}: «{phrase['text']}» — {runs} прогонов...")
         for i in range(runs):
             run = run_turn(vad, asr, llm, tts, phrase["id"], audio, overlap=overlap)
-            phases = run.phases()
-            doc["runs"].append({"phrase_id": phrase["id"], "phases": phases})
+            measured = run.phases()
+            # в артефакте voice-budget/1 фазы остаются числами, чтобы его читали
+            # прежние проверки; чего не было, перечислено в missing
+            missing = [name for name, ms in measured.items() if ms is None]
+            phases = {name: ms or 0.0 for name, ms in measured.items()}
+            record = {"phrase_id": phrase["id"], "phases": phases}
+            if missing:
+                record["missing"] = missing
+            doc["runs"].append(record)
             all_runs.append(phases)
-            print(
-                f"  прогон {i + 1}: first_audio={phases['first_audio']} мс, "
-                f"распознано: «{run.text_in}»"
-            )
+            first_audio = measured["first_audio"]
+            sound = "нет звука" if first_audio is None else f"{first_audio} мс"
+            print(f"  прогон {i + 1}: first_audio={sound}, распознано: «{run.text_in}»")
         doc["phrases"].append(
             {"id": phrase["id"], "expected": phrase["text"], "asr_text": run.text_in}
         )
@@ -109,7 +122,9 @@ def measure(fixtures_dir: Path, runs: int, overlap: bool) -> dict:
     return doc
 
 
-def print_table(summary: dict[str, dict[str, float]], overlap: bool) -> None:
+def print_table(
+    summary: dict[str, dict[str, float]], overlap: bool, runs: list[dict]
+) -> None:
     mode = "конвейер (overlap)" if overlap else "наивный контур"
     print(f"\nБюджет фаз, {mode}:")
     header = f"  {'фаза':<22}{'среднее':>10}{'p50':>10}{'p95':>10}"
@@ -118,6 +133,12 @@ def print_table(summary: dict[str, dict[str, float]], overlap: bool) -> None:
     for phase in PHASES:
         s = summary[phase]
         mark = "  ← первый звук" if phase == "first_audio" else ""
+        absent = sum(phase in run.get("missing", []) for run in runs)
+        if absent == len(runs):
+            print(f"  {phase:<22}{'нет':>9}   {'нет':>9}   {'нет':>9}{mark}")
+            continue
+        if absent:
+            mark += f"  (не было в {absent} из {len(runs)} прогонов, там 0)"
         print(
             f"  {phase:<22}{s['mean']:>9.0f} мс{s['p50']:>9.0f} мс"
             f"{s['p95']:>9.0f} мс{mark}"
@@ -140,7 +161,7 @@ def main() -> None:
     Path(args.out).write_text(
         json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print_table(doc["summary"], overlap=not args.no_overlap)
+    print_table(doc["summary"], not args.no_overlap, doc["runs"])
     print(f"\nартефакт: {args.out} (схема {SCHEMA})")
 
 

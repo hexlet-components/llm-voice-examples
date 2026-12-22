@@ -93,6 +93,8 @@ def structural_checks(label: str, doc: dict) -> None:
 
     all_phases = [ph for rs in by_phrase.values() for ph in rs]
     incomplete = sum(1 for ph in all_phases if not all(k in ph for k in PHASES))
+    # missing перечисляет фазы, которых в прогоне не было, в phases на их месте 0
+    incomplete += sum(1 for run in runs if run.get("missing"))
     check(f"[{label}] все восемь фаз в каждом прогоне", incomplete == 0,
           f"неполных прогонов: {incomplete}")
     negative = [(k, v) for ph in all_phases for k, v in ph.items() if v < 0]

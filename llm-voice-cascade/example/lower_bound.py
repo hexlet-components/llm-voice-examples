@@ -2,7 +2,10 @@ import json
 from pathlib import Path
 
 budget = json.loads(Path("budget.json").read_text(encoding="utf-8"))
-runs: list[dict[str, float]] = [run["phases"] for run in budget["runs"]]
+# прогон с missing прошёл без части фаз, на их месте в файле стоит 0
+runs: list[dict[str, float]] = [
+    run["phases"] for run in budget["runs"] if not run.get("missing")
+]
 
 
 def fastest(phase: str) -> float:

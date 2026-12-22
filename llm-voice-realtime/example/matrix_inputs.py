@@ -1,15 +1,26 @@
 import json
 from pathlib import Path
+from statistics import median
 
 from src.apps.measure import percentile
 
 NATIVE_FIRST_AUDIO_MS = (200.0, 500.0)
+COLD_TTFT_RATIO = 5.0
 
 
 def warm_runs(path: Path) -> list[dict[str, float]]:
-    runs = json.loads(path.read_text(encoding="utf-8"))["runs"]
-    # первый прогон холодный, сервер модели в нём ещё загружал веса
-    return [run["phases"] for run in runs[1:]]
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    # прогоны без первого токена или без звука синтеза в сводку не идут
+    runs = [
+        run["phases"]
+        for run in doc["runs"]
+        if run["phases"]["llm_ttft"] and run["phases"]["tts_first_chunk"]
+    ]
+    # холодный первый прогон выдаёт llm_ttft: сервер модели ещё загружал веса
+    rest = [run["llm_ttft"] for run in runs[1:]]
+    if rest and runs[0]["llm_ttft"] > COLD_TTFT_RATIO * median(rest):
+        return runs[1:]
+    return runs
 
 
 def show_inputs() -> None:
